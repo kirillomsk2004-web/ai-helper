@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ИИ-помощник</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head><body style="margin:0;background:#f2f3f7;font-family:-apple-system,sans-serif">
+<div id="l" style="color:#a0a5b1;text-align:center;padding:60px 0">Загружаю...</div>
+<script>
+// Загрузчик: само приложение лежит в Google и обновляется там, здесь только этот файл.
+var API='https://script.google.com/macros/s/AKfycbwgGfwYoiYNzDMErISCsZIk8E-P8d9qo9AiZDv5FAmgJJ1tbQ8BwwpMPVTUQ4iYnTgXeg/exec';
+var q=new URLSearchParams(location.search), k=q.get('k')||localStorage.getItem('aiapp_k')||'';
+if(q.get('k'))localStorage.setItem('aiapp_k',k);
+function show(h){document.open();document.write(h);document.close();}
+var cached=localStorage.getItem('aiapp_page');
+var fresh=fetch(API+'?page=1&k='+encodeURIComponent(k)).then(function(r){return r.text();}).then(function(h){
+  if(h.indexOf('<!DOCTYPE')===0){localStorage.setItem('aiapp_page',h);return h;} throw new Error(h.slice(0,80));
+});
+if(cached)show(cached);
+else fresh.then(show).catch(function(e){document.getElementById('l').textContent='Не загрузилось: '+e.message;});
+</script></body></html>
